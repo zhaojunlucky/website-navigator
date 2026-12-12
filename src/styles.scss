@@ -42,13 +42,13 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif; 
 }
 
-// Dark mode background and text colors
+// Dark mode background and text colors.
+// The class sits on <html> and <body> themselves (see applyTheme in
+// app.component.ts), so these rules target the elements directly. The
+// previous nested "html, body" selectors compiled to ".dark-theme html,
+// .dark-theme body" — impossible matches, since <html> is the class's own
+// element and <body> can never contain a <body>.
 .dark-theme {
   background-color: #121212;
   color: rgba(255, 255, 255, 0.87);
-  
-  html, body {
-    background-color: #121212;
-    color: rgba(255, 255, 255, 0.87);
-  }
 }
