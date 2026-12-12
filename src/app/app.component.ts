@@ -157,11 +157,11 @@ export class AppComponent implements OnInit, OnDestroy {
 
   applyTheme() {
     if (isPlatformBrowser(this.platformId)) {
-      const body = document.body;
-      if (this.isDarkMode) {
-        body.classList.add('dark-theme');
-      } else {
-        body.classList.remove('dark-theme');
+      // Toggle the class on <html> as well as <body>: the page canvas
+      // (scrollable overflow and overscroll) paints <html>'s background, so a
+      // body-only class leaves everything below the viewport light in dark mode.
+      for (const root of [document.documentElement, document.body]) {
+        root.classList.toggle('dark-theme', this.isDarkMode);
       }
     }
   }

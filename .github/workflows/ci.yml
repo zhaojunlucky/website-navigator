@@ -18,7 +18,9 @@ jobs:
       contents: read
       id-token: write
     env:
-      CANDIDATE_PATH: website-navigator-ci/pr-${{ github.event.pull_request.number }}-1.0.${{ github.run_number }}
+      # Fixed convention the promoter expects: 1.0.{run}-pr.{pr} (semver),
+      # promoted to 1.0.{run} on merge.
+      CANDIDATE_PATH: website-navigator-ci/1.0.${{ github.run_number }}-pr.${{ github.event.pull_request.number }}
     steps:
       - uses: actions/checkout@v4
 
