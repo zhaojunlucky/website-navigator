@@ -148,10 +148,16 @@
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-left">
-          <p>&copy; 2025-2026 Website Navigator By <a [href]="bookmarkUiUrl">Jun</a></p>
+          <p>&copy; 2025-2026 Web Navigator By <a [href]="bookmarkUiUrl">Jun</a></p>
         </div>
         <div class="footer-right">
-          <p>{{ getLastRefreshTime() }}</p>
+          <button
+            mat-icon-button
+            [matTooltip]="getLastRefreshTime()"
+            matTooltipPosition="above"
+            aria-label="Last refresh time">
+            <mat-icon>schedule</mat-icon>
+          </button>
         </div>
       </div>
     </footer>
