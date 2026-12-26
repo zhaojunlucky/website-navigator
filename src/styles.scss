@@ -52,11 +52,3 @@ body {
   background-color: #121212;
   color: rgba(255, 255, 255, 0.87);
 }
-
-// Keep the footer's refresh-time tooltip on a single line. The tooltip
-// overlay is appended to <body>, outside the app component, so this must
-// be a global rule.
-.refresh-tooltip {
-  white-space: nowrap;
-  max-width: none;
-}
