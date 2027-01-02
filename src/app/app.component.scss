@@ -82,6 +82,10 @@
     padding: 0 1rem;
   }
 
+  .search-container {
+    min-width: 0;
+  }
+
   mat-panel-title mat-icon {
     margin-right: 0.5rem;
   }
@@ -90,6 +94,7 @@
     margin-left: 2px;
     flex: 1;
     min-width: 0;
+    box-sizing: border-box;
     font-size: 1.25rem;
     height: 3rem;
     padding: 0 1rem 0 2.5rem;
@@ -141,6 +146,22 @@
   .clear-search-btn {
     position: absolute;
     right: 8px;
+  }
+
+  /* On phones, trim the reserved padding and button offsets so the expand
+     and clear icons don't crowd the input text or overflow the toolbar. */
+  @media screen and (max-width: 600px) {
+    .search-input.has-actions {
+      padding-right: 5rem;
+    }
+
+    .extract-search-btn {
+      right: 40px;
+    }
+
+    .clear-search-btn {
+      right: 8px;
+    }
   }
 
   .favicon {
@@ -289,8 +310,9 @@
 
   .footer-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    gap: 0.5rem;
     max-width: 1200px;
     margin: 0 auto;
   }

@@ -37,7 +37,7 @@
     <!-- Top Navigation Search Bar -->
     <mat-toolbar  class="mat-elevation-z2">
       <form (submit)="onSearch(); $event.preventDefault();" style="flex:1; display:flex; align-items:center;">
-        <div style="position: relative; flex: 1; display: flex; align-items: center;">
+        <div class="search-container" style="position: relative; flex: 1; display: flex; align-items: center;">
           <mat-icon class="search-icon">search</mat-icon>
           <input matInput
             type="search"
@@ -199,7 +199,7 @@
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-left">
-          <p>&copy; 2025-2026 Web Navigator By <a [href]="bookmarkUiUrl">Jun</a></p>
+          <p>&copy; 2025-2027 Web Navigator By <a [href]="bookmarkUiUrl">Jun</a></p>
         </div>
         <div class="footer-right">
           <button
