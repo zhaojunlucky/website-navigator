@@ -108,12 +108,34 @@
     border-color: var(--bright-blue);
   }
 
+  .search-input.has-actions {
+    padding-right: 6rem;
+  }
+
+  /* Hide the browser's native clear "X" so only our styled clear button shows. */
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
   .search-icon {
     position: absolute;
     left: 0.75rem;
     color: #888;
     pointer-events: none;
     margin-right: 0;
+  }
+
+  .extract-search-btn {
+    position: absolute;
+    right: 48px;
+  }
+
+  /* expand_content is a Material Symbols glyph; use that font for this icon. */
+  mat-icon.expand-icon {
+    font-family: 'Material Symbols Outlined' !important;
   }
 
   .clear-search-btn {
@@ -293,6 +315,85 @@
     }
   }
 
+  /* Paste & Extract modal */
+  .paste-extract-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+
+  .paste-extract-modal {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    width: min(90%, 720px);
+    height: min(70vh, 480px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    overflow: hidden;
+  }
+
+  .paste-extract-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .paste-extract-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--gray-900);
+  }
+
+  .paste-extract-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .paste-extract-count {
+    color: #888;
+    font-size: 0.85rem;
+  }
+
+  .paste-extract-textarea {
+    flex: 1;
+    min-height: 0;
+    resize: none;
+    width: 100%;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 0.75rem 0.875rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    background-color: #fff;
+    color: var(--gray-900);
+    box-sizing: border-box;
+  }
+
+  .paste-extract-textarea:focus {
+    outline: none;
+    border-color: var(--bright-blue);
+  }
+
+  .paste-extract-textarea::placeholder {
+    color: #888;
+  }
+
+  .paste-extract-warning {
+    color: #b45309;
+    font-size: 0.85rem;
+  }
+
   /* Dark mode styles */
   :host-context(.dark-theme) {
     h1 {
@@ -341,6 +442,37 @@
 
     .footer-left, .footer-right {
       color: #b0b0b0;
+    }
+
+    .paste-extract-backdrop {
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .paste-extract-modal {
+      background-color: #1e1e1e;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .paste-extract-header h2 {
+      color: #e0e0e0;
+    }
+
+    .paste-extract-count {
+      color: #999;
+    }
+
+    .paste-extract-textarea {
+      background-color: #2c2c2c;
+      border-color: #444;
+      color: #e0e0e0;
+    }
+
+    .paste-extract-textarea::placeholder {
+      color: #999;
+    }
+
+    .paste-extract-warning {
+      color: #f59e0b;
     }
   }
 
