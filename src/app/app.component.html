@@ -46,6 +46,7 @@
             [(ngModel)]="searchQuery"
             name="search"
             class="search-input"
+            [class.has-actions]="!!searchQuery"
             autocomplete="off"
             autocapitalize="off"
             autocorrect="off"
@@ -54,6 +55,16 @@
             (input)="onSearchInputChange()"
             [matAutocomplete]="auto" />
           @if (searchQuery) {
+            <button
+              mat-icon-button
+              type="button"
+              class="extract-search-btn"
+              aria-label="Expand input"
+              matTooltip="Expand input"
+              matTooltipPosition="above"
+              (click)="openPasteExtract()">
+              <mat-icon class="expand-icon">expand_content</mat-icon>
+            </button>
             <button
               mat-icon-button
               type="button"
@@ -97,6 +108,46 @@
         </mat-menu>
       </form>
     </mat-toolbar>
+    @if (pasteExtractOpen) {
+      <div class="paste-extract-backdrop" (click)="closePasteExtract()">
+        <div class="paste-extract-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="paste-extract-title">
+          <div class="paste-extract-header">
+            <h2 id="paste-extract-title">Paste &amp; Extract</h2>
+            <div class="paste-extract-header-actions">
+              <span class="paste-extract-count">{{ pasteText.length }} chars</span>
+              <button
+                mat-icon-button
+                type="button"
+                aria-label="Search selected"
+                matTooltip="Search selected (Ctrl+Enter)"
+                matTooltipPosition="above"
+                [disabled]="!pasteSelection"
+                (click)="searchSelected()">
+                <mat-icon>search</mat-icon>
+              </button>
+            </div>
+          </div>
+          <textarea
+            #pasteTextarea
+            class="paste-extract-textarea"
+            [(ngModel)]="pasteText"
+            name="pasteText"
+            aria-label="Paste text"
+            placeholder="Paste a long string here..."
+            spellcheck="false"
+            [maxlength]="pasteMaxLength"
+            (select)="onPasteSelectChange()"
+            (mouseup)="onPasteSelectChange()"
+            (keyup)="onPasteSelectChange()"
+            (keydown.esc)="closePasteExtract()"
+            (keydown.control.enter)="searchSelected()"
+            (keydown.meta.enter)="searchSelected()"></textarea>
+          @if (pasteText.length >= pasteMaxLength * 0.9) {
+            <p class="paste-extract-warning" role="alert">Approaching the {{ pasteMaxLength }} character limit.</p>
+          }
+        </div>
+      </div>
+    }
     @if (refreshError) {
       <div class="status-notice" role="alert">
         Unable to refresh bookmarks. Showing saved data.

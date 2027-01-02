@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, OnDestroy, PLATFORM_ID, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy, PLATFORM_ID, Inject, ChangeDetectionStrategy, ElementRef, ViewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { NavigationCategory, NavigationData, NavigationItem } from './navigation.config';
 import { NgOptimizedImage } from '@angular/common';
@@ -42,6 +42,16 @@ export class AppComponent implements OnInit, OnDestroy {
   navigation:NavigationData | null = null;
   searchQuery = '';
   filteredItems: any[] = [];
+  pasteExtractOpen = false;
+  pasteText = '';
+  pasteSelectionStart = 0;
+  pasteSelectionEnd = 0;
+  readonly pasteMaxLength = 10000;
+  @ViewChild('pasteTextarea', { static: false }) pasteTextareaRef?: ElementRef;
+
+  get pasteSelection(): boolean {
+    return this.pasteSelectionEnd > this.pasteSelectionStart;
+  }
   readonly bookmarkUiUrl = environment.bookmarkUiUrl;
   readonly bindingKey = `navigator:${environment.apiServer}:userId`;
   userId: string | null = null;
@@ -338,6 +348,42 @@ export class AppComponent implements OnInit, OnDestroy {
   clearSearch() {
     this.searchQuery = '';
     this.filteredItems = [];
+  }
+
+  openPasteExtract() {
+    this.pasteExtractOpen = true;
+    this.pasteText = this.searchQuery;
+    this.pasteSelectionStart = 0;
+    this.pasteSelectionEnd = 0;
+  }
+
+  closePasteExtract() {
+    this.pasteExtractOpen = false;
+  }
+
+  onPasteSelectChange() {
+    const el = this.pasteTextareaRef?.nativeElement as HTMLTextAreaElement | undefined;
+    if (!el) return;
+    this.pasteSelectionStart = el.selectionStart;
+    this.pasteSelectionEnd = el.selectionEnd;
+  }
+
+  private getSelectedText(): string {
+    const el = this.pasteTextareaRef?.nativeElement as HTMLTextAreaElement | undefined;
+    if (!el) return '';
+    const start = this.pasteSelectionStart;
+    const end = this.pasteSelectionEnd;
+    if (end <= start) return '';
+    return el.value.substring(start, end);
+  }
+
+  searchSelected() {
+    const text = this.getSelectedText();
+    if (!text) return;
+    this.searchQuery = text;
+    this.updateFilteredItems();
+    this.closePasteExtract();
+    this.onSearch();
   }
 
   protected readonly Date = Date;
